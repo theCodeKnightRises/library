@@ -1,3 +1,16 @@
+:root {
+	--color-main-bg: #1a1b26;
+	--color-selection: #24283b;
+	--color-border: #414868;
+	--color-text-primary: #c0caf5;
+	--color-text-secondary: #a9b1d6;
+	--color-text-muted: #565f89;
+	--color-accent: #7aa2f7;
+	/* --color-accent: #7dcfff; */
+	--color-success: #9ece6a;
+	--color-delete: #f7768e;
+}
+
 * {
 	box-sizing: border-box;
 	margin: 0;
@@ -10,6 +23,7 @@
 body {
 	height: 100vh;
 	margin: 0;
+	background-color: var(--color-main-bg);
 	/* overflow: hidden; */
 }
 
@@ -25,16 +39,23 @@ body {
 	padding: 0 25px;
 }
 
+a {
+	color: var(--color-text-secondary);
+	text-decoration: none;
+}
+
 footer {
 	text-align: center;
-	border-top: 1px solid black;
+	border-top: 1px solid var(--color-border);
 	padding: 25px 25px;
 	margin: 0 50px;
+	color: var(--color-text-muted);
 }
 
 input[type='search'] {
 	border-radius: 12px;
-	border: 1px solid black;
+	border: 2px solid var(--color-border);
+	background-color: var(--color-main-bg);
 	width: 700px;
 	padding-left: 15px;
 	height: 40px;
@@ -53,29 +74,55 @@ input[type='search'] {
 	flex: 1;
 	flex-direction: column;
 	justify-content: space-between;
-	border-right: 1px solid black;
-	padding: 25px;
-	padding-bottom: 0;
-	margin-bottom: 0;
+	border-right: 1px solid var(--color-border);
+	padding: 0 25px;
+	/* margin-bottom: 0; */
+	margin-top: 25px;
 }
 
 .sidebar img {
+	margin-top: 0;
 	width: 180px;
+}
+
+.sidebar div div {
+	margin-top: 25px;
+}
+.sidebar button {
+	width: 100%;
+	color: var(--color-accent);
+	border: none;
+	font-size: 20px;
+	margin-bottom: 15px;
+}
+
+.sidebar button:hover {
+	background-color: var(--color-accent);
+	color: var(--color-main-bg);
+	padding: 10px;
+	font-size: 20px;
+	border-radius: 10px;
 }
 
 .library-status {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
-	gap: 25px;
-	border: 1px solid black;
+	gap: 15px;
+	border: 1px solid var(--color-border);
+	color: var(--color-text-secondary);
 	padding: 25px;
 	border-radius: 12px;
 }
 
 .library-status h3 {
+	color: var(--color-accent);
 	display: flex;
-	gap: 10px;
+	gap: 15px;
+}
+
+.library-status table td {
+	padding-bottom: 10px;
 }
 
 .main-content {
@@ -96,7 +143,7 @@ input[type='search'] {
 }
 
 .book-list .book-list-table {
-	border: 1px solid black;
+	border: 2px solid var(--color-border);
 	text-align: left;
 	border-radius: 12px;
 	width: 100%;
@@ -112,16 +159,18 @@ input[type='search'] {
 .book-list td {
 	padding: 25px;
 	border-collapse: collapse;
-	border-bottom: 1px dotted black;
+	border-bottom: 1px dotted var(--color-border);
+	color: var(--color-text-primary);
 }
 .book-list td {
-	border-collapse: collapse;
-	border-bottom: 1px solid black;
+	/* border-collapse: collapse; */
+	border-bottom: 1px solid var(--color-border);
 }
 
 .book-list tbody tr:hover {
-	padding: 0 15px;
-	background-color: coral;
+	padding: 10px 10px;
+	background-color: var(--color-selection);
+	color: var(--color-text-primary);
 	cursor: pointer;
 }
 
@@ -138,8 +187,13 @@ input[type='search'] {
 	align-items: center;
 }
 
+.menu h2 {
+	color: var(--color-success);
+}
+
 .menu span {
-	border-left: 1px solid black;
+	border-left: 1px solid var(--color-border);
+	color: var(--color-text-muted);
 	padding-left: 25px;
 }
 
@@ -159,9 +213,10 @@ li {
 .book-cover {
 	width: 180px;
 	height: 250px;
-	border: 2px solid black;
+	border: 2px solid var(--color-border);
 	border-radius: 10px;
 }
+
 .book-cover img {
 	width: 100%;
 	height: 100%;
@@ -178,7 +233,7 @@ li {
 }
 
 .book-info {
-	border: 1px solid black;
+	border: 2px solid var(--color-border);
 	padding: 25px;
 	border-radius: 10px;
 	display: flex;
@@ -192,21 +247,32 @@ li {
 	gap: 10px;
 }
 
+.book-actions h3 {
+	color: var(--color-accent);
+}
+
 .book-details {
-	border-bottom: 1px solid black;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.book-details h3 {
+	color: var(--color-accent);
 }
 
 .book-details div {
 	margin-bottom: 15px;
+	color: var(--color-text-primary);
 }
 
 .book-other-details li {
 	margin-bottom: 15px;
+	color: var(--color-text-secondary);
 }
 
 button {
 	text-decoration: none;
-	border: 2px solid black;
+	border: 2px solid var(--color-border);
+	color: var(--color-text-primary);
 	border-radius: 12px;
 	text-align: left;
 	padding: 10px;
@@ -215,4 +281,17 @@ button {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+}
+
+.book-actions :nth-child(2) {
+	border: 1px solid var(--color-success);
+	color: var(--color-success);
+}
+.book-actions :nth-child(3) {
+	border: 1px solid var(--color-delete);
+	color: var(--color-delete);
+}
+.book-actions :nth-child(4) {
+	border: 1px solid var(--color-accent);
+	color: var(--color-accent);
 }
