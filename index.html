@@ -14,14 +14,16 @@
 				<div class="sidebar">
 					<div>
 						<a href=""> <img src="images/NeoShelf_Logo.png" alt="neoshelf-logo" /></a>
-						<ul>
-							<li><span class="material-symbols-outlined"> import_contacts </span>Library</li>
-							<li><span class="material-symbols-outlined"> check_circle </span>Read</li>
-							<li><span class="material-symbols-outlined"> radio_button_unchecked </span>Unread</li>
-							<li><span class="material-symbols-outlined"> add_circle </span>New Book</li>
-						</ul>
+						<div>
+							<ul>
+								<li><span class="material-symbols-outlined"> import_contacts </span>Library</li>
+								<li><span class="material-symbols-outlined"> check_circle </span>Read</li>
+								<li><span class="material-symbols-outlined"> radio_button_unchecked </span>Unread</li>
+								<li><span class="material-symbols-outlined"> add_circle </span>New Book</li>
+							</ul>
+						</div>
 					</div>
-					<div>
+					<div class="library-status">
 						<h3><span class="material-symbols-outlined"> newsstand </span>Stats</h3>
 						<table>
 							<tr>
@@ -44,87 +46,90 @@
 					</div>
 				</div>
 				<div class="main-content">
-					<div>
-						<div>
-							<h2>> library</h2>
-							<span>4 books</span>
+					<div class="book-list">
+						<div class="menu">
+							<div>
+								<h2>> library</h2>
+								<span>4 books</span>
+							</div>
+							<input type="search" placeholder="Search books..." />
 						</div>
-						<input type="search" placeholder="Search books..." />
+						<div class="book-list-table">
+							<table>
+								<thead>
+									<th>#</th>
+									<th>Title</th>
+									<th>Author</th>
+									<th>Pages</th>
+									<th>Status</th>
+								</thead>
+								<tbody>
+									<tr>
+										<td>1</td>
+										<td>The Hobbit</td>
+										<td>J.R.R. Tolkien</td>
+										<td>310</td>
+										<td>Read</td>
+									</tr>
+									<tr>
+										<td>2</td>
+										<td>Dune</td>
+										<td>Frank Herbert</td>
+										<td>412</td>
+										<td>Unread</td>
+									</tr>
+									<tr>
+										<td>3</td>
+										<td>Pride and Prejudice</td>
+										<td>Jane Austen</td>
+										<td>279</td>
+										<td>Read</td>
+									</tr>
+									<tr>
+										<td>4</td>
+										<td>The Name of the Wind</td>
+										<td>Patrick Rothfuss</td>
+										<td>662</td>
+										<td>Read</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
 					</div>
-					<div>
-						<table>
-							<thead>
-								<th>#</th>
-								<th>Title</th>
-								<th>Author</th>
-								<th>Pages</th>
-								<th>Status</th>
-							</thead>
-							<tbody>
-								<tr>
-									<td>1</td>
-									<th>The Hobbit</th>
-									<td>J.R.R. Tolkien</td>
-									<td>310</td>
-									<td>Read</td>
-								</tr>
-								<tr>
-									<td>2</td>
-									<th>Dune</th>
-									<td>Frank Herbert</td>
-									<td>412</td>
-									<td>Unread</td>
-								</tr>
-								<tr>
-									<td>3</td>
-									<th>Pride and Prejudice</th>
-									<td>Jane Austen</td>
-									<td>279</td>
-									<td>Read</td>
-								</tr>
-								<tr>
-									<td>4</td>
-									<th>The Name of the Wind</th>
-									<td>Patrick Rothfuss</td>
-									<td>662</td>
-									<td>Read</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-					<div>
+					<div class="selected-book-info">
 						<div class="book-info">
 							<div class="book-cover">
 								<img src="images/book-cover/the-hobbit-book-cover.jpg" alt="the-hobbit-book-cover" />
 							</div>
-							<div>
-								<h3 class="book-title">The Hobbit</h3>
-								<p class="book-author">J.R.R. Tolkien</p>
-								<p class="book-read-pages">
-									<span class="material-symbols-outlined"> book_5 </span><span>310</span>pages
-								</p>
-								<p class="book-read-status">
-									<span class="material-symbols-outlined"> check_circle </span>Read
-								</p>
-								<p class="book-release-year">
-									<span class="material-symbols-outlined"> event </span>1997
-								</p>
+							<div class="book-details">
+								<div class="boot-title-author">
+									<h3 class="book-title">The Hobbit</h3>
+									<p class="book-author">J.R.R. Tolkien</p>
+								</div>
+								<div class="book-other-details">
+									<li class="book-read-pages">
+										<span class="material-symbols-outlined"> book_5 </span><span>310</span>pages
+									</li>
+									<li class="book-read-status">
+										<span class="material-symbols-outlined"> check_circle </span>Read
+									</li>
+									<li class="book-release-year">
+										<span class="material-symbols-outlined"> event </span>1997
+									</li>
+								</div>
 							</div>
-						</div>
-						<div class="book-summary">
-							<h3>> summary</h3>
-							<p>
-								Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ducimus reprehenderit
-								reiciendis ut cum deserunt praesentium officiis? Optio, totam omnis, necessitatibus
-								quaerat odit iusto autem rerum atque provident dolorem temporibus incidunt?
-							</p>
-						</div>
-						<div class="book-actions">
-							<button>
-								<span class="material-symbols-outlined"> change_circle </span>Change read status
-							</button>
-							<button><span class="material-symbols-outlined"> delete_forever </span>Remove book</button>
-							<button><span class="material-symbols-outlined"> edit_document </span>Edit Details</button>
+							<div class="book-actions">
+								<h3>> actions</h3>
+								<button>
+									<span class="material-symbols-outlined"> change_circle </span>Change read status
+								</button>
+								<button>
+									<span class="material-symbols-outlined"> delete_forever </span>Remove book
+								</button>
+								<button>
+									<span class="material-symbols-outlined"> edit_document </span>Edit Details
+								</button>
+							</div>
 						</div>
 					</div>
 				</div>
